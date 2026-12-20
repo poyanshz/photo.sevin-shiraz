@@ -3,115 +3,269 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>آتلیه عکس سوین</title>
-<meta name="description" content="آتلیه عکس سوین — عکاسی، فیلم‌برداری و آتلیه عروس">
-<meta name="theme-color" content="#f2e5d1">
-<meta name="color-scheme" content="light">
+<title>آتلیه عکس سوین | عکاسی، فیلمبرداری و آتلیه عروس</title>
+<meta name="description" content="آتلیه عکس سوین در شیراز؛ عکاسی عروسی، پرتره، خانوادگی، کودک، محصول و فیلمبرداری مجالس با نگاهی سینماتیک.">
+<meta name="theme-color" content="#121315">
+<meta name="color-scheme" content="dark light">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="آتلیه عکس سوین">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="آتلیه سوین">
 <meta name="mobile-web-app-capable" content="yes">
+<meta property="og:title" content="آتلیه عکس سوین | لحظه می‌گذرد، احساس می‌ماند">
+<meta property="og:description" content="عکاسی و فیلمبرداری عروسی، پرتره و تولید محتوا در شیراز">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/gallery/sevin-07.jpg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
-
-<div class="wrap">
-  <main class="card" id="card">
-    <div class="card-glow" aria-hidden="true"></div>
-
-    <header class="profile">
-      <div class="avatar-wrap">
-        <img id="avatar" class="avatar" alt="" width="104" height="104" decoding="async">
-        <span class="avatar-dot" id="avatarDot" title="آماده همکاری"></span>
-      </div>
-      <h1 id="name" class="name">&nbsp;</h1>
-      <p id="title" class="role">&nbsp;</p>
-      <div id="status" class="status" hidden>
-        <span class="pulse" aria-hidden="true"></span><span id="statusText"></span>
-      </div>
-      <p id="tagline" class="tagline"></p>
-    </header>
-
-    <nav class="quick" aria-label="راه‌های ارتباطی">
-      <a id="btnCall" class="tile" href="#" aria-label="تماس تلفنی">
-        <span class="tile-ic" data-icon="phone"></span><span class="tile-tx">تماس</span>
-      </a>
-      <a id="btnWhatsapp" class="tile" href="#" target="_blank" rel="noopener" aria-label="واتساپ">
-        <span class="tile-ic" data-icon="whatsapp"></span><span class="tile-tx">واتساپ</span>
-      </a>
-      <a id="btnEmail" class="tile" href="#" aria-label="ایمیل">
-        <span class="tile-ic" data-icon="mail"></span><span class="tile-tx">ایمیل</span>
-      </a>
-    </nav>
-
-    <div class="actions">
-      <button id="btnVcard" class="btn btn-solid" type="button">
-        <span class="tile-ic" data-icon="contact"></span>ذخیره مخاطب
-      </button>
-      <button id="btnShare" class="btn btn-ghost" type="button">
-        <span class="tile-ic" data-icon="share"></span>اشتراک‌گذاری
-      </button>
+<a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+<div class="page-grain" aria-hidden="true"></div>
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="#top" aria-label="آتلیه عکس سوین، ابتدای صفحه">
+    <span class="brand-mark" aria-hidden="true">س</span>
+    <span class="brand-type">SEVIN<small>STUDIO</small></span>
+  </a>
+  <nav class="desktop-nav" aria-label="ناوبری اصلی">
+    <a href="#story">داستان</a>
+    <a href="#optics">دیافراگم</a>
+    <a href="#gallery">گالری</a>
+    <a href="#services">خدمات</a>
+    <a href="#contact">تماس</a>
+  </nav>
+  <div class="header-actions">
+    <button class="install-button" id="installButton" type="button">نصب اپ</button>
+    <button class="menu-button" id="menuButton" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <nav aria-label="ناوبری موبایل">
+    <a href="#story">داستان</a>
+    <a href="#optics">دیافراگم</a>
+    <a href="#gallery">گالری</a>
+    <a href="#services">خدمات</a>
+    <a href="#contact">تماس و رزرو</a>
+  </nav>
+  <p>شیراز · پذیرش سفارش</p>
+</div>
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="hero-media" aria-hidden="true">
+      <img src="assets/gallery/sevin-07.jpg" alt="" width="903" height="1024" fetchpriority="high">
     </div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-content">
+      <p class="eyebrow"><span></span> SHIRAZ · IRAN</p>
+      <h1 id="heroTitle">لحظه می‌گذرد،<br><em>احساس می‌ماند</em></h1>
+      <p class="hero-tagline" id="heroTagline">عکاسی، فیلمبرداری و آتلیه عروس با نگاهی سینماتیک</p>
+      <div class="hero-actions">
+        <a class="button button-copper" href="#gallery">دیدن گالری <span aria-hidden="true">←</span></a>
+        <a class="button button-ghost" href="tel:+989173110494">رزرو نوبت</a>
+      </div>
+    </div>
+    <div class="hero-meta" aria-hidden="true">
+      <span>VISUAL STORIES</span>
+      <span>EST. SHIRAZ</span>
+    </div>
+    <a class="scroll-cue" href="#story" aria-label="رفتن به بخش داستان">
+      <span>SCROLL TO FEEL</span>
+      <i aria-hidden="true"></i>
+    </a>
+  </section>
 
-    <section class="block" id="servicesBlock">
-      <h2 class="block-title">خدمات و نوع کار</h2>
-      <ul id="services" class="chips"></ul>
-    </section>
+  <section class="story-section" id="story" aria-label="سفر تصویری آتلیه سوین">
+    <div class="story-track" id="storyTrack">
+      <div class="story-sticky">
+        <div class="story-slides" aria-hidden="true">
+          <figure class="story-slide is-active" data-beat="0"><img src="assets/gallery/sevin-01.webp" alt="" width="360" height="640"></figure>
+          <figure class="story-slide" data-beat="1"><img src="assets/gallery/sevin-04.jpg" alt="" width="576" height="1024" loading="lazy"></figure>
+          <figure class="story-slide" data-beat="2"><img src="assets/gallery/sevin-05.webp" alt="" width="360" height="640" loading="lazy"></figure>
+          <figure class="story-slide" data-beat="3"><img src="assets/gallery/sevin-07.jpg" alt="" width="903" height="1024" loading="lazy"></figure>
+          <figure class="story-slide" data-beat="4"><img src="assets/gallery/sevin-03.jpg" alt="" width="632" height="1024" loading="lazy"></figure>
+          <figure class="story-slide" data-beat="5"><img src="assets/gallery/sevin-08.jpg" alt="" width="576" height="1024" loading="lazy"></figure>
+        </div>
+        <div class="story-shade" aria-hidden="true"></div>
+        <div class="story-copy" aria-live="polite">
+          <p class="story-count"><span id="storyCurrent">01</span><span>/ 06</span></p>
+          <p class="story-kicker" id="storyKicker">THE OBJECT</p>
+          <h2 id="storyTitle">هر قاب، یک حس</h2>
+          <p id="storyText">از اولین نگاه تا آخرین فریم، جزئیات را با دقت ثبت می‌کنیم.</p>
+        </div>
+        <div class="story-progress" aria-hidden="true"><span id="storyProgress"></span></div>
+        <p class="story-hint" aria-hidden="true">برای ادامه اسکرول کنید</p>
+      </div>
+    </div>
+    <div class="story-static" id="storyStatic">
+      <figure><img src="assets/gallery/sevin-01.webp" alt="صحنه عروسی با صندلی قرمز و گل" loading="lazy"><figcaption>هر قاب، یک حس</figcaption></figure>
+      <figure><img src="assets/gallery/sevin-04.jpg" alt="حلقه و گل در قاب سیاه و سفید" loading="lazy"><figcaption>نزدیک‌تر به لحظه</figcaption></figure>
+      <figure><img src="assets/gallery/sevin-05.webp" alt="حمل کفش عروس در لباس سفید" loading="lazy"><figcaption>جزئیات روایت می‌شوند</figcaption></figure>
+      <figure><img src="assets/gallery/sevin-07.jpg" alt="پورتره سینماتیک عروس با نور دراماتیک" loading="lazy"><figcaption>نگاه خودت را بساز</figcaption></figure>
+      <figure><img src="assets/gallery/sevin-03.jpg" alt="کلاژ سیاه و سفید عکاسی عروسی" loading="lazy"><figcaption>لحظه‌ای که می‌ماند</figcaption></figure>
+      <figure><img src="assets/gallery/sevin-08.jpg" alt="کت و شلوار داماد و آماده‌سازی عروسی" loading="lazy"><figcaption>آماده ثبت داستان شما</figcaption></figure>
+    </div>
+  </section>
 
-    <section class="block" id="aboutBlock">
-      <h2 class="block-title">درباره من</h2>
-      <p id="about" class="about"></p>
-      <p id="metaLine" class="meta"></p>
-    </section>
+  <section class="optics-section" id="optics" aria-labelledby="opticsTitle">
+    <div class="section-heading section-heading-dark">
+      <p class="eyebrow"><span></span> 01 / OPTICAL LAB</p>
+      <h2 id="opticsTitle">دیافراگم را تغییر بده،<br>حس تصویر را عوض کن.</h2>
+    </div>
+    <div class="optics-grid">
+      <div class="optics-visual">
+        <img id="irisSample" src="assets/gallery/sevin-05.webp" alt="نمونه تصویر برای آزمایش دیافراگم" width="360" height="640" loading="lazy">
+        <svg class="iris-svg" viewBox="0 0 200 200" role="img" aria-label="انیمیشن دیافراگم نه تیغه‌ای">
+          <circle cx="100" cy="100" r="92" class="iris-outer"></circle>
+          <g id="irisBlades"></g>
+          <circle cx="100" cy="100" r="4" class="iris-center"></circle>
+        </svg>
+        <span class="reticle reticle-one" aria-hidden="true"></span>
+        <span class="reticle reticle-two" aria-hidden="true"></span>
+      </div>
+      <div class="optics-copy">
+        <p class="section-index">APERTURE / 09 BLADES</p>
+        <h3>کنترل نور،<br>روایت تصویر.</h3>
+        <p>سه حالت دیافراگم را امتحان کنید و ببینید چگونه فوکوس، عمق میدان و حس تصویر تغییر می‌کند.</p>
+        <div class="preset-group" role="group" aria-label="حالت‌های دیافراگم">
+          <button type="button" data-preset="open">باز</button>
+          <button type="button" data-preset="balanced" class="is-active" aria-pressed="true">متعادل</button>
+          <button type="button" data-preset="narrow">بسته</button>
+        </div>
+        <label class="range-label" for="apertureRange">میزان باز شدن دیافراگم <output id="apertureValue" for="apertureRange">52%</output></label>
+        <input class="range-input" id="apertureRange" type="range" min="28" max="78" value="52" step="1">
+        <div class="range-ends" aria-hidden="true"><span>بسته</span><span>باز</span></div>
+      </div>
+    </div>
+  </section>
 
-    <section class="block" id="socialBlock">
-      <h2 class="block-title">شبکه‌های اجتماعی</h2>
-      <div id="socials" class="socials"></div>
-    </section>
+  <section class="detail-section" id="details" aria-labelledby="detailsTitle">
+    <div class="section-heading">
+      <p class="eyebrow"><span></span> 02 / THE DETAIL</p>
+      <h2 id="detailsTitle">دقت در چیزی که<br>چشم از آن می‌گذرد.</h2>
+    </div>
+    <div class="detail-grid">
+      <div class="pan-surface" id="panSurface">
+        <img id="detailImage" src="assets/gallery/sevin-06.jpg" alt="جزئیات حلقه، ساعت و یادگاری عروسی" width="576" height="1024" loading="lazy">
+        <span class="pan-label" aria-hidden="true">SEVIN / DETAIL STUDIES</span>
+      </div>
+      <div class="detail-notes">
+        <article><span>01</span><div><h3>نور طبیعی</h3><p>نور را هدایت می‌کنیم تا چهره و لباس، طبیعی و زنده دیده شوند.</p></div></article>
+        <article><span>02</span><div><h3>ژست و احساس</h3><p>از انتخاب لباس تا ژست، همراهتان هستیم تا احساس در تصویر بنشیند.</p></div></article>
+        <article><span>03</span><div><h3>تحویل با دقت</h3><p>فایل‌های نهایی و آلبوم را با همان وسواس در انتخاب و تحویل آماده می‌کنیم.</p></div></article>
+      </div>
+    </div>
+  </section>
 
-    <section class="block" id="locationBlock" hidden>
-      <h2 class="block-title">آدرس</h2>
-      <p class="address"><span class="tile-ic" data-icon="pin"></span><span id="locationText"></span></p>
-    </section>
+  <section class="gallery-section" id="gallery" aria-labelledby="galleryTitle">
+    <div class="section-heading section-heading-dark">
+      <p class="eyebrow"><span></span> 03 / FIELD NOTES</p>
+      <h2 id="galleryTitle">یک دنیا ارزش دیدن دارد.</h2>
+      <p>اسلایدر را جابه‌جا کنید تا دو نگاه به یک قاب را ببینید، یا روی تصویرها بزنید تا بزرگ‌تر شوند.</p>
+    </div>
+    <div class="exposure-lab">
+      <div class="exposure-frame" id="exposureFrame">
+        <img class="exposure-base" src="assets/gallery/sevin-02.jpg" alt="لباس عروس و کفش سفید روی تخت" width="576" height="1024" loading="lazy">
+        <img class="exposure-top" id="exposureTop" src="assets/gallery/sevin-04.jpg" alt="نسخه سیاه و سفید حلقه و گل" width="576" height="1024" loading="lazy">
+        <span class="exposure-line" id="exposureLine" aria-hidden="true"></span>
+        <span class="exposure-badge exposure-badge-one" aria-hidden="true">COLOR</span>
+        <span class="exposure-badge exposure-badge-two" aria-hidden="true">MONO</span>
+      </div>
+      <div class="exposure-control">
+        <label for="exposureRange">پرده نوردهی <output id="exposureValue" for="exposureRange">54%</output></label>
+        <input class="range-input" id="exposureRange" type="range" min="0" max="100" value="54" step="1">
+        <div class="range-ends" aria-hidden="true"><span>رنگی</span><span>سیاه و سفید</span></div>
+      </div>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <button class="gallery-card gallery-card-tall" type="button" data-full="assets/gallery/sevin-01.webp" data-caption="صندلی قرمز، گل و کفش عروس" data-category="wedding"><img src="assets/gallery/sevin-01.webp" alt="صندلی قرمز، گل و کفش عروس" width="360" height="640" loading="lazy"><span>THE CHAIR <i>01</i></span></button>
+      <button class="gallery-card" type="button" data-full="assets/gallery/sevin-02.jpg" data-caption="لباس عروس و کفش سفید" data-category="wedding"><img src="assets/gallery/sevin-02.jpg" alt="لباس عروس و کفش سفید روی تخت" width="576" height="1024" loading="lazy"><span>AMORE <i>02</i></span></button>
+      <button class="gallery-card gallery-card-wide" type="button" data-full="assets/gallery/sevin-03.jpg" data-caption="کلاژ سیاه و سفید عروسی" data-category="editorial"><img src="assets/gallery/sevin-03.jpg" alt="کلاژ سیاه و سفید عکاسی عروسی" width="632" height="1024" loading="lazy"><span>LIFE GOES ON <i>03</i></span></button>
+      <button class="gallery-card gallery-card-tall" type="button" data-full="assets/gallery/sevin-04.jpg" data-caption="حلقه و گل در نور نرم" data-category="detail"><img src="assets/gallery/sevin-04.jpg" alt="حلقه و گل در قاب سیاه و سفید" width="576" height="1024" loading="lazy"><span>BLISSFUL <i>04</i></span></button>
+      <button class="gallery-card" type="button" data-full="assets/gallery/sevin-05.webp" data-caption="کفش‌های سفید عروس" data-category="detail"><img src="assets/gallery/sevin-05.webp" alt="حمل کفش عروس در لباس سفید" width="360" height="640" loading="lazy"><span>THE SHOES <i>05</i></span></button>
+      <button class="gallery-card" type="button" data-full="assets/gallery/sevin-06.jpg" data-caption="حلقه، ساعت و یادگاری عروسی" data-category="detail"><img src="assets/gallery/sevin-06.jpg" alt="حلقه، ساعت و یادگاری عروسی" width="576" height="1024" loading="lazy"><span>HOPE <i>06</i></span></button>
+      <button class="gallery-card gallery-card-wide" type="button" data-full="assets/gallery/sevin-07.jpg" data-caption="پورتره سینماتیک عروس" data-category="portrait"><img src="assets/gallery/sevin-07.jpg" alt="پورتره سینماتیک عروس در نور دراماتیک" width="903" height="1024" loading="lazy"><span>LOVE STORY <i>07</i></span></button>
+      <button class="gallery-card gallery-card-tall" type="button" data-full="assets/gallery/sevin-08.jpg" data-caption="کت و شلوار داماد" data-category="groom"><img src="assets/gallery/sevin-08.jpg" alt="کت و شلوار داماد و آماده‌سازی عروسی" width="576" height="1024" loading="lazy"><span>GROOM <i>08</i></span></button>
+    </div>
+  </section>
 
-    <footer class="card-foot">
-      <button id="btnInstallInline" class="install-inline" type="button" hidden>
-        <span class="tile-ic" data-icon="download"></span>افزودن به صفحه اصلی
-      </button>
-      <p id="footerNote" class="foot-note"></p>
-    </footer>
-  </main>
-</div>
+  <section class="services-section" id="services" aria-labelledby="servicesTitle">
+    <div class="section-heading section-heading-dark">
+      <p class="eyebrow"><span></span> 04 / WHAT WE DO</p>
+      <h2 id="servicesTitle">برای هر لحظه،<br>روایت مناسب آن.</h2>
+    </div>
+    <ul class="services-list" id="servicesList">
+      <li><span>01</span>آتلیه عروس و داماد</li>
+      <li><span>02</span>فیلمبرداری مجالس</li>
+      <li><span>03</span>عکاسی عروسی و نامزدی</li>
+      <li><span>04</span>عکاسی پرتره</li>
+      <li><span>05</span>عکاسی خانوادگی</li>
+      <li><span>06</span>عکاسی کودک و نوزاد</li>
+      <li><span>07</span>عکاسی محصول</li>
+      <li><span>08</span>چاپ عکس و آلبوم</li>
+      <li><span>09</span>عکس ۴×۳</li>
+      <li><span>10</span>مشاوره و تولید محتوا</li>
+    </ul>
+    <div class="services-note">
+      <p id="aboutText">در آتلیه سوین، پرتره، عکس خانوادگی و کودک را در فضایی آرام و با نور طبیعی ثبت می‌کنیم؛ آتلیه عروس و داماد و فیلمبرداری مجالس هم با تیم همراه انجام می‌شود.</p>
+      <a class="text-link" href="#contact">برای مشاوره پیام بدهید <span aria-hidden="true">←</span></a>
+    </div>
+  </section>
 
-<div id="installBar" class="install-bar" hidden>
-  <div class="install-txt">
-    <strong>کارت را روی گوشی نصب کن</strong>
-    <span>دسترسی سریع، بدون نیاز به اینترنت</span>
+  <section class="contact-section" id="contact" aria-labelledby="contactTitle">
+    <div class="contact-card">
+      <p class="eyebrow"><span></span> LET'S CREATE</p>
+      <h2 id="contactTitle">برای رزرو نوبت،<br>همراهتان هستیم.</h2>
+      <p id="contactAbout">از انتخاب لباس و ژست تا تحویل فایل‌های نهایی، کنار شما هستیم.</p>
+      <div class="contact-actions">
+        <a class="button button-copper" id="callLink" href="tel:+989173110494">تماس تلفنی</a>
+        <a class="button button-ghost" id="whatsappLink" href="https://wa.me/989173110494" target="_blank" rel="noopener">واتساپ</a>
+      </div>
+      <div class="social-links" id="socialLinks" aria-label="شبکه‌های اجتماعی">
+        <a href="https://instagram.com/photo_sevin" target="_blank" rel="noopener">اینستاگرام</a>
+        <a href="https://ble.ir/photo_sevin" target="_blank" rel="noopener">بله</a>
+        <a href="https://rubika.ir/photosevin" target="_blank" rel="noopener">روبیکا</a>
+      </div>
+      <address id="locationText">مجتمع تجاری تفریحی خلیج‌فارس، تجاری 2، بلوک 6، پلاک 2666 — شیراز</address>
+    </div>
+    <div class="qr-card">
+      <p class="section-index">SCAN / OPEN / INSTALL</p>
+      <img src="assets/qr-code.svg" alt="کد QR برای باز کردن سایت آتلیه عکس سوین" width="180" height="180">
+      <h3>لینک را با دوربین باز کنید</h3>
+      <p>مستقیم به صفحه آتلیه سوین بروید یا آن را به صفحه اصلی گوشی نصب کنید.</p>
+      <button class="button button-dark" id="installButtonSecondary" type="button">نصب به عنوان اپلیکیشن</button>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">س</span><span class="brand-type">SEVIN<small>STUDIO</small></span></a>
+  <p id="footerNote">برای رزرو نوبت یا مشاوره، تماس بگیرید یا در شبکه‌های اجتماعی پیام دهید.</p>
+  <div class="footer-actions">
+    <button id="replayButton" type="button">بازپخش سفر تصویری</button>
+    <button id="reducedMotionToggle" type="button" aria-pressed="false">کاهش حرکت</button>
   </div>
-  <div class="install-actions">
-    <button id="btnInstall" class="btn btn-solid btn-sm" type="button">نصب</button>
-    <button id="btnInstallClose" class="icon-btn" type="button" aria-label="بستن">✕</button>
-  </div>
+  <div class="footer-bottom"><span>© <span id="year">2026</span> SEVIN STUDIO</span><span>SHIRAZ, IRAN</span></div>
+</footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+  <button class="modal-close" id="lightboxClose" type="button" aria-label="بستن تصویر">×</button>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="تصویر بعدی">←</button>
+  <figure><img id="lightboxImage" src="" alt=""><figcaption id="lightboxCaption"></figcaption></figure>
+  <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="تصویر قبلی">→</button>
 </div>
-
-<div id="iosModal" class="modal" hidden>
-  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="iosTitle">
-    <button class="modal-x" id="iosClose" type="button" aria-label="بستن">✕</button>
+<div class="modal" id="iosModal" role="dialog" aria-modal="true" aria-labelledby="iosTitle" hidden>
+  <div class="modal-box">
+    <button class="modal-close" id="iosClose" type="button" aria-label="بستن">×</button>
     <h3 id="iosTitle">افزودن به صفحه اصلی آیفون</h3>
-    <ol class="steps">
-      <li>در سافاری روی دکمهٔ <b>اشتراک‌گذاری</b> (مربع با فلش رو به بالا) بزنید.</li>
-      <li>گزینهٔ <b>Add to Home Screen</b> را انتخاب کنید.</li>
-      <li>روی <b>Add</b> بزنید؛ آیکون کارت روی صفحهٔ گوشی ظاهر می‌شود.</li>
+    <ol>
+      <li>در سافاری روی دکمه اشتراک‌گذاری بزنید.</li>
+      <li>گزینه Add to Home Screen را انتخاب کنید.</li>
+      <li>روی Add بزنید؛ آیکون سوین روی صفحه گوشی ظاهر می‌شود.</li>
     </ol>
   </div>
 </div>
-
-<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-
-<script src="assets/app.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
