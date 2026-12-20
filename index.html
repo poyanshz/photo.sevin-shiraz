@@ -235,8 +235,8 @@
       <p class="section-index">SCAN / OPEN / INSTALL</p>
       <img src="assets/qr-code.svg" alt="کد QR برای باز کردن سایت آتلیه عکس سوین" width="180" height="180">
       <h3>لینک را با دوربین باز کنید</h3>
-      <p>مستقیم به صفحه آتلیه سوین بروید یا آن را به صفحه اصلی گوشی نصب کنید.</p>
-      <button class="button button-dark" id="installButtonSecondary" type="button">نصب به عنوان اپلیکیشن</button>
+      <p>با یک لمس، سوین را همیشه روی صفحهٔ اصلی گوشی همراهت داشته باش.</p>
+      <button class="button button-copper install-button-large" id="installButtonSecondary" type="button">نصب روی گوشی</button>
     </div>
   </section>
 </main>
@@ -255,15 +255,15 @@
   <figure><img id="lightboxImage" src="" alt=""><figcaption id="lightboxCaption"></figcaption></figure>
   <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="تصویر قبلی">→</button>
 </div>
-<div class="modal" id="iosModal" role="dialog" aria-modal="true" aria-labelledby="iosTitle" hidden>
-  <div class="modal-box">
-    <button class="modal-close" id="iosClose" type="button" aria-label="بستن">×</button>
-    <h3 id="iosTitle">افزودن به صفحه اصلی آیفون</h3>
-    <ol>
-      <li>در سافاری روی دکمه اشتراک‌گذاری بزنید.</li>
-      <li>گزینه Add to Home Screen را انتخاب کنید.</li>
-      <li>روی Add بزنید؛ آیکون سوین روی صفحه گوشی ظاهر می‌شود.</li>
-    </ol>
+<div class="modal install-modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle" hidden>
+  <div class="modal-box install-modal-box">
+    <button class="modal-close" id="installClose" type="button" aria-label="بستن">×</button>
+    <span class="install-modal-icon" aria-hidden="true">↓</span>
+    <p class="section-index">SEVIN / YOUR APP</p>
+    <h3 id="installTitle">سوین را همیشه همراهت داشته باش</h3>
+    <p id="installDescription">برای تجربهٔ سریع‌تر، لینک آتلیه را به صفحهٔ اصلی گوشی اضافه کن یا آن را با دیگران اشتراک‌گذاری کن.</p>
+    <button class="button button-copper install-modal-action" id="installShareButton" type="button" data-autofocus>اشتراک‌گذاری لینک</button>
+    <button class="install-modal-cancel" id="installCancel" type="button">فعلاً نه</button>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>

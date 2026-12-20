@@ -52,8 +52,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .desktop-nav a:hover{color:var(--porcelain)}
 .desktop-nav a:hover::after{transform:scaleX(1)}
 .header-actions{display:flex;align-items:center;gap:10px}
-.install-button{border:1px solid var(--line);background:transparent;padding:7px 13px;color:var(--stone);font-size:11px;transition:border-color .25s,color .25s,background .25s}
-.install-button:hover{border-color:var(--copper);color:var(--copper)}
+.install-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 14px;border:1px solid var(--copper);border-radius:999px;background:var(--copper);color:var(--carbon);font-size:11px;font-weight:700;box-shadow:0 8px 24px rgba(230,143,99,.16);transition:transform .25s var(--ease),background .25s,box-shadow .25s}
+.install-button::before{content:"↓";display:grid;place-items:center;width:19px;height:19px;border:1px solid currentColor;border-radius:50%;font-size:12px;line-height:1}
+.install-button:hover{transform:translateY(-2px);background:#f2a47d;box-shadow:0 12px 30px rgba(230,143,99,.25)}
+.install-button-large{min-width:190px}
+.install-button-large::before{content:"↓";display:grid;place-items:center;width:22px;height:22px;border:1px solid currentColor;border-radius:50%;font-size:13px;line-height:1}
 .menu-button{display:none;width:40px;height:40px;border:1px solid var(--line);background:transparent;padding:11px 9px;flex-direction:column;justify-content:center;gap:6px}
 .menu-button span{display:block;width:100%;height:1px;background:currentColor;transition:transform .25s,opacity .25s}
 .menu-button[aria-expanded="true"] span:first-child{transform:translateY(3.5px) rotate(45deg)}
@@ -216,7 +219,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .modal-box{position:relative;width:min(100%,440px);padding:30px;background:var(--porcelain);color:var(--ink)}
 .modal-box .modal-close{top:12px;left:12px;border-color:var(--line-dark);color:var(--ink)}
 .modal-box h3{margin:0 0 18px;font-size:20px}
-.modal-box ol{margin:0;padding-inline-start:20px;color:#6f6b65;font-size:13px;line-height:2.2}
+.install-modal{align-items:flex-end;padding:0}
+.install-modal-box{width:min(100%,480px);margin:0 auto;padding:34px 28px calc(26px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;text-align:center;box-shadow:0 -20px 80px rgba(0,0,0,.25)}
+.install-modal-icon{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 20px;border-radius:50%;background:var(--copper);color:var(--carbon);font-size:25px;box-shadow:0 12px 30px rgba(230,143,99,.25)}
+.install-modal-box .section-index{text-align:center}
+.install-modal-box h3{margin:0 0 12px;font-size:25px;line-height:1.5}
+.install-modal-box>p:not(.section-index){max-width:340px;margin:0 auto 24px;color:#6f6b65;font-size:13px;line-height:2}
+.install-modal-action{width:100%}
+.install-modal-cancel{display:block;margin:14px auto 0;padding:6px 12px;border:0;background:transparent;color:#6f6b65;font-size:12px;text-decoration:underline;text-underline-offset:4px}
+@media (min-width:761px){.install-modal{align-items:center;padding:20px}.install-modal-box{border-radius:26px}}
 .toast{position:fixed;right:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:90;max-width:calc(100% - 32px);padding:10px 16px;background:var(--porcelain);color:var(--ink);font-size:12px;box-shadow:0 16px 50px rgba(0,0,0,.3);transform:translateX(50%);white-space:nowrap}
 
 body.reduced-motion .story-track{height:auto}
@@ -291,7 +302,8 @@ body.reduced-motion .scroll-cue i{animation:none}
 
 @media (max-width:480px){
   .header-actions{gap:6px}
-  .install-button{display:none}
+  .install-button{min-height:32px;padding:0 10px;font-size:10px;gap:5px}
+  .install-button::before{width:17px;height:17px;font-size:11px}
   .hero-actions{display:grid;grid-template-columns:1fr 1fr}
   .hero-actions .button{padding-inline:12px;font-size:11px}
   .hero-tagline{font-size:12px}

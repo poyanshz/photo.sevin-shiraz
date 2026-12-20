@@ -101,7 +101,7 @@
   const installButtons = [$("installButton"), $("installButtonSecondary")].filter(Boolean);
   let deferredPrompt = null;
   const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-  const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   let modalReturnFocus = null;
 
   function openModal(modal) {
@@ -109,14 +109,41 @@
     modalReturnFocus = document.activeElement;
     modal.hidden = false;
     document.body.classList.add("modal-open");
-    modal.querySelector("button")?.focus();
+    const focusTarget = modal.querySelector("[data-autofocus]") || modal.querySelector("button");
+    focusTarget?.focus();
   }
 
   function closeModal(modal) {
-    if (!modal) return;
+    if (!modal || modal.hidden) return;
     modal.hidden = true;
     document.body.classList.remove("modal-open");
     if (modalReturnFocus instanceof HTMLElement) modalReturnFocus.focus();
+  }
+
+  async function shareSite() {
+    const shareData = {
+      title: document.title,
+      text: "آتلیه عکس سوین — لحظه می‌گذرد، احساس می‌ماند",
+      url: location.href
+    };
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        closeModal($("installModal"));
+        return true;
+      } catch (error) {
+        if (error.name === "AbortError") return false;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(location.href);
+      toast("لینک سایت کپی شد.");
+      closeModal($("installModal"));
+      return true;
+    } catch {
+      toast("لینک سایت را از نوار آدرس کپی کن.");
+      return false;
+    }
   }
 
   async function promptInstall() {
@@ -125,23 +152,31 @@
       return;
     }
     if (isIOS()) {
-      openModal($("iosModal"));
+      if (navigator.share) await shareSite();
+      else openModal($("installModal"));
       return;
     }
     if (!deferredPrompt) {
-      toast("برای نصب، از منوی مرورگر Add to Home Screen را انتخاب کنید.");
+      openModal($("installModal"));
       return;
     }
-    deferredPrompt.prompt();
-    const choice = await deferredPrompt.userChoice;
+    const prompt = deferredPrompt;
     deferredPrompt = null;
-    if (choice.outcome === "accepted") toast("اپلیکیشن سوین در حال نصب است.");
+    try {
+      await prompt.prompt();
+      const choice = await prompt.userChoice;
+      if (choice.outcome === "accepted") toast("اپلیکیشن سوین در حال نصب است.");
+    } catch {
+      openModal($("installModal"));
+    }
   }
 
   installButtons.forEach((button) => button.addEventListener("click", promptInstall));
-  $("iosClose")?.addEventListener("click", () => closeModal($("iosModal")));
-  $("iosModal")?.addEventListener("click", (event) => {
-    if (event.target === $("iosModal")) closeModal($("iosModal"));
+  $("installShareButton")?.addEventListener("click", shareSite);
+  $("installClose")?.addEventListener("click", () => closeModal($("installModal")));
+  $("installCancel")?.addEventListener("click", () => closeModal($("installModal")));
+  $("installModal")?.addEventListener("click", (event) => {
+    if (event.target === $("installModal")) closeModal($("installModal"));
   });
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
@@ -150,6 +185,7 @@
   window.addEventListener("appinstalled", () => {
     deferredPrompt = null;
     installButtons.forEach((button) => { button.textContent = "نصب شد"; });
+    closeModal($("installModal"));
     toast("اپلیکیشن سوین نصب شد.");
   });
 
@@ -399,7 +435,7 @@
     if (event.key === "Escape") {
       setMenu(false);
       closeLightbox();
-      closeModal($("iosModal"));
+      closeModal($("installModal"));
     }
     if (!lightbox || lightbox.hidden) return;
     if (event.key === "ArrowLeft") showLightbox(activeImage - 1);
